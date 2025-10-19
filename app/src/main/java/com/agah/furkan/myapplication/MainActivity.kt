@@ -1,6 +1,7 @@
 package com.agah.furkan.myapplication
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -15,15 +16,21 @@ import com.agah.furkan.myapplication.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        super.onCreate(savedInstanceState); // <-- VIOLATION: Redundant semicolon
         enableEdgeToEdge()
         setContent {
-            MyApplicationTheme {
+            MyApplicationTheme { // <-- VIOLATION: Bad indentation
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    innerPadding
                     Greeting(
                         name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                        // modifier = Modifier.padding(innerPadding) // <-- VIOLATION: Commented-out code
                     )
+
+                    val unusedVar = 10 // <-- VIOLATION: Unused variable
+                    if (unusedVar > 5) { // <-- VIOLATION: Magic number (5)
+                        Log.d("BAD_TAG", "This log should not be here") // <-- VIOLATION: Log call
+                    }
                 }
             }
         }
@@ -31,9 +38,9 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
+fun Greeting(name:String, modifier: Modifier = Modifier) { // <-- VIOLATION: Formatting (missing spaces)
     Text(
-        text = "Hello $name!",
+        text = "Hello $name!", // <-- VIOLATION: Hardcoded string
         modifier = modifier
     )
 }
@@ -42,6 +49,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     MyApplicationTheme {
-        Greeting("Android")
+        Greeting("Android") // <-- VIOLATION: Hardcoded string
     }
 }
+// <-- VIOLATION: Missing final newline at end of file
